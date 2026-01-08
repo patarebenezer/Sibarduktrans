@@ -1,0 +1,61 @@
+version: "3.8"
+
+services:
+  app:
+    container_name: sibarduktrans-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    networks:
+      - sibarduktrans-network
+    depends_on:
+      - db2rest
+    environment:
+      DB2REST_HOST: db2rest
+      DB2REST_PORT: 8080
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: 6LeXIm4qAAAAABFyQ24o6Kbno0MEszWVkBQOnRW8
+      RECAPTCHA_SECRET_KEY: 6LeXIm4qAAAAAE4d9Lw5SS9M1HNd8D8yH9hJ1yKU
+
+  db2rest:
+    container_name: sibarduktrans-db2rest
+    image: kdhrubo/db2rest:latest
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - sibarduktrans-network
+
+  db:
+    container_name: sibarduktrans-db
+    image: postgres:latest
+    ports:
+      - "5431:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST_AUTH_METHOD: "trust"
+    volumes:
+      - sibarduktrans_postgres_data:/var/lib/postgresql/data
+    networks:
+      - sibarduktrans-network
+
+volumes:
+  sibarduktrans_postgres_data:
+
+networks:
+  sibarduktrans-network:
+    driver: bridge

@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  db2rest:
+    container_name: sibarduktrans-db2rest
+    image: kdhrubo/db2rest:latest
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - sibarduktrans-network
+
+  db:
+    container_name: sibarduktrans-db
+    image: postgres:latest
+    ports:
+      - "5431:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST_AUTH_METHOD: "trust"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sibarduktrans-network
+
+volumes:
+  postgres_data:
+
+networks:
+  sibarduktrans-network:
+    driver: bridge

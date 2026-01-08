@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+      "outDir": "./dist/database",
+      "module": "CommonJS",
+      "target": "ES6",
+      "esModuleInterop": true,
+      "skipLibCheck": true,
+    },
+    "include": ["src/database/**/*"],
+    "exclude": ["node_modules", "dist"],
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+  }
+  
